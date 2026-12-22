@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: raspie
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      # llama-server reads LLAMA_API_KEY natively for API authentication.
+      - key: LLAMA_API_KEY
+        generateValue: true
+      # Render provides PORT automatically; entrypoint.sh maps it to --port.
+      - key: CTX_SIZE
+        value: "1024"
+      - key: THREADS
+        value: "1"
+      - key: PARALLEL
+        value: "1"
+      - key: BATCH_SIZE
+        value: "64"
+      - key: UBATCH_SIZE
+        value: "32"
+      - key: CACHE_RAM
+        value: "0"
